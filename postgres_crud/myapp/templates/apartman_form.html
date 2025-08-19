@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Apartman</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button[type="submit"] {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Create Apartman</h1>
+        <form method="post">
+            {% csrf_token %}
+            <!-- Render form fields as paragraphs -->
+            <label for="id_naziv">Naziv:</label>
+            {{ form.naziv }}
+            <label for="id_adresa">Adresa:</label>
+            {{ form.adresa }}
+            <label for="id_grad">Grad:</label>
+            {{ form.grad }}  <!-- Access the naziv_grada field of the related grad object -->
+            <label for="id_korisnik">Korisnik:</label>
+            {{ form.korisnik }} <!-- Access the korisnicko_ime field of the related korisnik object -->
+            <label for="id_broj_osoba">Broj Osoba:</label>
+            {{ form.broj_osoba }}
+            <label for="id_cijena">Cijena:</label>
+            {{ form.cijena }}
+            <label for="id_status">Status:</label>
+            {{ form.status }}
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

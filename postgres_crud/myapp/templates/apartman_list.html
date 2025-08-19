@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postgre Apartmani</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f1f3; /* Light grey background */
+            margin: 0;
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 2px solid #c1c0c0;
+            text-align: left;
+            padding: 10px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .action-buttons a {
+            margin-right: 5px;
+            padding: 6px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .create-button {
+            background-color: green;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+        .update-button {
+            background-color: #007bff;
+            color: white;
+        }
+        .delete-button {
+            background-color: red;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Postgre Apartmani</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Naziv</th>
+                <th>Adresa</th>
+                <th>Grad</th>
+                <th>Broj Osoba</th>
+                <th>Cijena</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for apartman in apartmani %}
+            <tr>
+                <td>{{ apartman.id }}</td>
+                <td>{{ apartman.naziv }}</td>
+                <td>{{ apartman.adresa }}</td>
+                <td>{{ apartman.grad.naziv_grada }}</td>
+                <td>{{ apartman.broj_osoba }}</td>
+                <td>{{ apartman.cijena }}</td>
+                <td>{{ apartman.status }}</td>
+                <td class="action-buttons">
+                    <a class="update-button" href="{% url 'apartman_update' apartman.pk %}">Update</a>
+                    <a class="delete-button" href="{% url 'apartman_delete' apartman.pk %}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <br>
+    <a class="create-button" href="{% url 'apartman_create' %}">Create New Apartman</a>
+</body>
+</html>
